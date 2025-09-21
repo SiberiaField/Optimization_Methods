@@ -1,6 +1,7 @@
 
 
-def dichotomy(func: callable, left: float, right: float, delta: float, eps: float) -> tuple[float, float]:
+def dichotomy(func: callable, left: float, right: float, delta: float, eps: float) -> dict:
+    f_calls = 0
     while (right - left) >= 2 * eps:
         x1 = (left + right) / 2 - delta
         x2 = (left + right) / 2 + delta
@@ -8,8 +9,9 @@ def dichotomy(func: callable, left: float, right: float, delta: float, eps: floa
             right = x2
         else:
             left = x1
+        f_calls += 2
     x_min = (left + right) / 2
-    return x_min, func(x_min)
+    return {"x_min": x_min, "f_min": func(x_min), "n": f_calls + 1}
 
 
 def example_func(x: float) -> float:
